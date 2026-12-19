@@ -1,0 +1,3 @@
+[submodule "external/Commons-Tragedy"]
+	path = external/Commons-Tragedy
+	url = https://github.com/ManuelRios18/Commons-Tragedy.git
