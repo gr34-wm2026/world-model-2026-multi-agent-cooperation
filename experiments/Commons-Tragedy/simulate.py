@@ -1,4 +1,4 @@
-"""Run complete episodes with two random players and report consumption."""
+"""Run complete episodes with two random or LeWM players and report consumption."""
 
 import argparse
 from contextlib import closing, contextmanager, nullcontext
@@ -8,6 +8,7 @@ import random
 from tempfile import TemporaryDirectory
 
 import cv2
+import numpy as np
 
 from commons_harvest import make_env
 
@@ -35,8 +36,12 @@ def replay_writer(path: Path, frame_size: tuple[int, int]):
         path.hardlink_to(temporary_path)
 
 
-def play_episode(env, random_policy, replay_path=None):
-    action_specs = env.action_spec()
+def local_rgb(timestep):
+    return np.stack([obs["RGB"] for obs in timestep.observation])
+
+
+def play_episode(env, policy, replay_path=None, history=None):
+    policy.reset()
     timestep = env.reset()
     height, width = timestep.observation[0]["WORLD.RGB"].shape[:2]
     frame_size = (width * REPLAY_SCALE, height * REPLAY_SCALE)
@@ -45,24 +50,54 @@ def play_episode(env, random_policy, replay_path=None):
     steps = 0
     with recording as writer:
         while True:
+            if history is not None:
+                obs = timestep.observation[0]
+                history.append([int(obs["WORLD.APPLES_REMAINING"]), *obs["WORLD.CONSUMPTION_BY_PLAYER"]])
             if writer is not None:
                 world_rgb = timestep.observation[0]["WORLD.RGB"]
                 frame = cv2.resize(world_rgb, frame_size, interpolation=cv2.INTER_NEAREST)
                 writer.write(cv2.cvtColor(frame, cv2.COLOR_RGB2BGR))
             if timestep.last():
                 break
-            actions = [random_policy.randrange(spec.num_values) for spec in action_specs]
+            actions = policy(local_rgb(timestep))
             timestep = env.step(actions)
             steps += 1
     return timestep, steps
 
 
+class RandomAgent:
+    def __init__(self, specs, seed):
+        self.specs = specs
+        self.rng = random.Random(seed)
+
+    def reset(self):
+        pass
+
+    def __call__(self, rgb):
+        return [self.rng.randrange(spec.num_values) for spec in self.specs]
+
+
+def load_lewm(env, path, seed, horizon=None):
+    import torch
+    from lewm import DEFAULT_HORIZON, LeWorldModel, LeWMAgent
+
+    torch.set_num_threads(1)
+    model = LeWorldModel(env.observation_spec()[0]["RGB"].shape, env.action_spec()[0].num_values)
+    model.load_state_dict(torch.load(path, map_location="cpu", weights_only=True))
+    torch.manual_seed(seed)
+    return LeWMAgent(model, horizon=DEFAULT_HORIZON if horizon is None else horizon)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--episodes", type=int, default=1)
+    parser.add_argument("--lewm-checkpoint", type=Path, help="Use a trained LeWM instead of random actions")
+    parser.add_argument("--horizon", type=int, help="LeWM planning steps (default: 30)")
     parser.add_argument("--action-seed", type=int, default=0)
     parser.add_argument("--replay-dir", type=Path, help="Save an overhead MP4 for each episode")
     args = parser.parse_args()
+    if args.horizon is not None and (args.horizon < 1 or not args.lewm_checkpoint):
+        parser.error("--horizon must be positive and requires --lewm-checkpoint")
     if args.episodes < 1:
         parser.error("--episodes must be at least 1")
 
@@ -80,11 +115,14 @@ def main():
             if path.exists():
                 parser.error(f"Replay already exists: {path}. Use a different --replay-dir.")
 
-    random_policy = random.Random(args.action_seed)
     with closing(make_env()) as env:
+        if args.lewm_checkpoint:
+            policy = load_lewm(env, args.lewm_checkpoint, args.action_seed, args.horizon)
+        else:
+            policy = RandomAgent(env.action_spec(), args.action_seed)
         for episode, replay_path in enumerate(replay_paths, start=1):
             try:
-                timestep, steps = play_episode(env, random_policy, replay_path)
+                timestep, steps = play_episode(env, policy, replay_path)
             except OSError as error:
                 parser.exit(1, f"Replay error: {error}\n")
             consumption = timestep.observation[0]["WORLD.CONSUMPTION_BY_PLAYER"].tolist()
