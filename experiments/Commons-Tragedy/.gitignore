@@ -1,4 +1,12 @@
 .venv/
 __pycache__/
 /replays/
-/results/
+
+# Track experiment data while excluding binary outputs and checkpoint metadata.
+/results/**
+!/results/**/
+!/results/**/*.json
+!/results/**/*.jsonl
+!/results/**/*.csv
+/results/**/checkpoint*/
+/results/**/replays/

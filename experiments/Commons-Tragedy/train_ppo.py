@@ -2,7 +2,6 @@
 
 import argparse
 from contextlib import closing
-import json
 from pathlib import Path
 
 from gymnasium import spaces
@@ -16,6 +15,7 @@ from ray.tune import register_env
 import torch
 
 from commons_harvest import NUM_PLAYERS, make_env
+from experiment_results import log_record, save_config, save_history
 from plot_episode import plot_episode
 
 
@@ -121,6 +121,7 @@ def main():
         output_dir.mkdir(parents=True, exist_ok=False)
     except OSError as error:
         parser.error(str(error))
+    save_config(args)
 
     ray.init(include_dashboard=False)
     try:
@@ -129,10 +130,10 @@ def main():
         try:
             for iteration in range(1, args.iterations + 1):
                 result = algorithm.train()
-                print(json.dumps({
+                log_record(args.output_dir / "metrics.jsonl", {
                     "iteration": iteration,
                     "env_steps": result["num_env_steps_sampled_lifetime"],
-                }), flush=True)
+                })
 
             checkpoint = algorithm.save_to_path(output_dir / "checkpoint")
             print(f"Checkpoint saved to {checkpoint}", flush=True)
@@ -141,14 +142,15 @@ def main():
                 for episode in range(1, args.eval_episodes + 1):
                     history = evaluate_episode(module, env)
                     path = output_dir / f"episode-{episode:03d}.png"
+                    save_history(path.with_suffix(".csv"), history)
                     plot_episode(history, path)
-                    print(json.dumps({
+                    log_record(args.output_dir / "evaluation.jsonl", {
                         "episode": episode,
                         "steps": len(history) - 1,
                         "apples_remaining": int(history[-1, 0]),
                         "consumption_by_player": history[-1, 1:].tolist(),
                         "plot": str(path),
-                    }), flush=True)
+                    })
         finally:
             algorithm.stop()
     finally:

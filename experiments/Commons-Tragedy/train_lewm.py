@@ -2,7 +2,6 @@
 
 import argparse
 from contextlib import closing
-import json
 from pathlib import Path
 
 import numpy as np
@@ -10,6 +9,7 @@ import torch
 
 from commons_harvest import make_env
 from lewm import DEFAULT_HORIZON, HISTORY, LeWorldModel, LeWMAgent, training_device
+from experiment_results import log_record, save_config, save_history
 from plot_episode import plot_episode
 from simulate import local_rgb, play_episode
 
@@ -67,21 +67,26 @@ def main():
         args.output_dir.mkdir(parents=True, exist_ok=False)
     except (OSError, RuntimeError) as error:
         parser.error(str(error))
+    save_config(args)
+    metrics_path = args.output_dir / "metrics.jsonl"
 
     torch.manual_seed(args.seed)
     rng = np.random.default_rng(args.seed)
     torch.set_num_threads(2)
     with closing(make_env()) as env:
         model = LeWorldModel(env.observation_spec()[0]["RGB"].shape, env.action_spec()[0].num_values)
-        print(json.dumps({"train_device": str(device), "planning_device": "cpu",
-                          "horizon": args.horizon}), flush=True)
+        log_record(metrics_path, {
+            "train_device": str(device), "planning_device": "cpu", "horizon": args.horizon,
+        })
         episodes = []
         for episode in range(1, args.collect_episodes + 1):
             episodes.append(collect_episode(env, rng))
             if episode % 10 == 0:
-                print(json.dumps({"collected_episodes": episode}), flush=True)
-        print(json.dumps({"env_steps": sum(len(a) for _, a, _ in episodes),
-                          "apples": sum(int(r.sum()) for _, _, r in episodes)}), flush=True)
+                log_record(metrics_path, {"collected_episodes": episode})
+        log_record(metrics_path, {
+            "env_steps": sum(len(a) for _, a, _ in episodes),
+            "apples": sum(int(r.sum()) for _, _, r in episodes),
+        })
         if min(len(a) for _, a, _ in episodes) < HISTORY - 1 + args.horizon:
             parser.error("episode too short for the requested horizon and observation history")
         # Keep the uint8 replay buffer on CPU and transfer only sampled batches.
@@ -98,7 +103,7 @@ def main():
             if log:
                 names = ("loss", "prediction", "sigreg", "reward_loss")
                 metrics = {key: value.item() for key, value in zip(names, losses, strict=True)}
-                print(json.dumps({"update": update, **metrics}), flush=True)
+                log_record(metrics_path, {"update": update, **metrics})
 
         del episodes, optimizer
         # Small sequential rollouts are faster on CPU than MPS on this Mac.
@@ -114,16 +119,17 @@ def main():
             replay = base.with_suffix(".mp4") if args.save_replays else None
             _, steps = play_episode(env, policy, replay_path=replay, history=history)
             history = np.array(history)
-            np.savetxt(base.with_suffix(".csv"), history, delimiter=",", fmt="%d",
-                       header="remaining,player1,player2", comments="")
+            save_history(base.with_suffix(".csv"), history)
             depleted = np.flatnonzero(history[:, 0] == 0)
             path = base.with_suffix(".png")
             plot_episode(history, path)
-            print(json.dumps({"episode": episode, "steps": steps, "action_seed": action_seed,
-                              "depletion_step": int(depleted[0]) if len(depleted) else None,
-                              "apples_remaining": int(history[-1, 0]),
-                              "consumption_by_player": history[-1, 1:].tolist(),
-                              "plot": str(path)}), flush=True)
+            log_record(args.output_dir / "evaluation.jsonl", {
+                "episode": episode, "steps": steps, "action_seed": action_seed,
+                "depletion_step": int(depleted[0]) if len(depleted) else None,
+                "apples_remaining": int(history[-1, 0]),
+                "consumption_by_player": history[-1, 1:].tolist(),
+                "plot": str(path),
+            })
 
 
 if __name__ == "__main__":
