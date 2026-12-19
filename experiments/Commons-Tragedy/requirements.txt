@@ -1,1 +1,4 @@
 dm-meltingpot==2.4.1
+matplotlib>=3.10,<4
+ray[rllib]>=2.60,<3
+torch>=2.8,<3

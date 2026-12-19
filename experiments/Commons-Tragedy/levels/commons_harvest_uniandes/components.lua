@@ -249,6 +249,17 @@ function GlobalAppleTracker:reset()
       self._config.numPlayers):fill(0)
 end
 
+function GlobalAppleTracker:addObservations(tileSet, world, observations)
+  observations[#observations + 1] = {
+      name = 'WORLD.APPLES_REMAINING',
+      type = 'Int32s',
+      shape = {},
+      func = function(grid)
+        return grid:groupCount('apples')
+      end,
+  }
+end
+
 local Edible = class.Class(component.Component)
 
 function Edible:__init__(kwargs)

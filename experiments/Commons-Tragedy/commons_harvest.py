@@ -512,6 +512,7 @@ def get_config():
         "WORLD.RGB",
         "WORLD.WHO_ZAPPED_WHO",
         "WORLD.CONSUMPTION_BY_PLAYER",
+        "WORLD.APPLES_REMAINING",
     ]
 
     # The specs of the environment (from a single-agent perspective).
@@ -524,6 +525,7 @@ def get_config():
         "WORLD.RGB": specs.rgb(96, 136),
         "WORLD.WHO_ZAPPED_WHO": specs.int32(NUM_PLAYERS, NUM_PLAYERS),
         "WORLD.CONSUMPTION_BY_PLAYER": specs.int32(NUM_PLAYERS),
+        "WORLD.APPLES_REMAINING": specs.int32(),
     })
 
     return config
