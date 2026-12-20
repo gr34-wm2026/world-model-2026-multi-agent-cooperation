@@ -79,20 +79,24 @@ class RandomAgent:
 
 def load_lewm(env, path, seed, horizon=None):
     import torch
-    from lewm import DEFAULT_HORIZON, LeWorldModel, LeWMAgent
+    from lewm import LeWorldModel, LeWMAgent
 
     torch.set_num_threads(1)
-    model = LeWorldModel(env.observation_spec()[0]["RGB"].shape, env.action_spec()[0].num_values)
-    model.load_state_dict(torch.load(path, map_location="cpu", weights_only=True))
+    checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+    model = LeWorldModel(env.observation_spec()[0]["RGB"].shape, env.action_spec()[0].num_values,
+                         gamma=checkpoint.get("gamma", 0.95), use_value=checkpoint.get("use_value", False))
+    model.load_state_dict(checkpoint.get("model", checkpoint))
+    if horizon is None:
+        horizon = checkpoint.get("horizon", 30)
     torch.manual_seed(seed)
-    return LeWMAgent(model, horizon=DEFAULT_HORIZON if horizon is None else horizon)
+    return LeWMAgent(model, horizon=horizon)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--episodes", type=int, default=1)
     parser.add_argument("--lewm-checkpoint", type=Path, help="Use a trained LeWM instead of random actions")
-    parser.add_argument("--horizon", type=int, help="LeWM planning steps (default: 30)")
+    parser.add_argument("--horizon", type=int, help="LeWM planning steps (default: saved horizon or 30)")
     parser.add_argument("--action-seed", type=int, default=0)
     parser.add_argument("--replay-dir", type=Path, help="Save an overhead MP4 for each episode")
     args = parser.parse_args()

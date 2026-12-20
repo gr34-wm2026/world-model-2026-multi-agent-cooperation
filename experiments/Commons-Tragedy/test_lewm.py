@@ -5,7 +5,7 @@ import unittest
 import torch
 
 from lewm import DIM, HISTORY, LeWMAgent, LeWorldModel, training_device
-from train_lewm import sample_batch
+from train_lewm import compute_returns, sample_batch
 
 
 class LeWMTests(unittest.TestCase):
@@ -17,12 +17,45 @@ class LeWMTests(unittest.TestCase):
         episodes = []
         for offset in (0, 100):
             frames = torch.arange(80).reshape(40, 2) + offset
-            episodes.append((frames, frames[:-1], frames[1:]))
-        frames, actions, rewards = sample_batch(episodes, 32)
-        self.assertEqual(frames.shape, (32, HISTORY + 30))
+            episodes.append((frames, frames[:-1], frames[1:], frames + 10))
+        frames, actions, rewards, returns = sample_batch(episodes, 32)
+        self.assertEqual(frames.shape, (32, HISTORY + 10))
+        torch.testing.assert_close(returns, frames + 10)
         self.assertTrue(torch.equal(actions, frames[:, :-1]))
         self.assertTrue(torch.equal(rewards, frames[:, 1:]))
         self.assertTrue((frames.diff() == 2).all())
+
+    def test_returns_are_individual_and_include_terminal_zero(self):
+        rewards = torch.tensor([[1., 0.], [0., 1.], [1., 0.]])
+        expected = torch.tensor([[1.25, .5], [.5, 1.], [1., 0.], [0., 0.]])
+        torch.testing.assert_close(compute_returns(rewards, .5), expected)
+
+    def test_value_target_is_after_action_and_does_not_train_encoder(self):
+        model = LeWorldModel((16, 16, 3), 8, use_value=True)
+        frames = torch.zeros(2, HISTORY + 1, 16, 16, 3)
+        actions = torch.zeros(2, HISTORY, dtype=torch.long)
+        returns = torch.full((2, HISTORY + 1), 10., requires_grad=True)
+        value_loss = model.loss(frames, actions, actions.float(), returns)[-1]
+        value_loss.backward()
+        self.assertTrue((returns.grad[:, :-1] == 0).all())
+        self.assertTrue((returns.grad[:, -1] != 0).all())
+        self.assertIsNone(model.patch.weight.grad)
+        self.assertIsNone(model.pred_proj[-1].weight.grad)
+        self.assertIsNotNone(model.value[-1].weight.grad)
+
+    def test_terminal_value_discount(self):
+        model = LeWorldModel((16, 16, 3), 8, gamma=.5, use_value=True)
+        agent = LeWMAgent(model)
+        self.assertEqual(agent.horizon, 10)
+        agent.states = torch.zeros(2, 1, DIM)
+        agent.actions = torch.empty(2, 0, dtype=torch.long)
+        with torch.no_grad():
+            model.reward[-1].weight.zero_()
+            model.reward[-1].bias.zero_()
+            model.value[-1].weight.zero_()
+            model.value[-1].bias.fill_(4.)
+            scores = agent.scores(torch.zeros(2, 3, 2, dtype=torch.long))
+            torch.testing.assert_close(scores, torch.full_like(scores, .5 + .25 + .25 * 4))
 
     def test_thirtieth_target_and_reward_contribute_to_loss(self):
         self.model.eval()
@@ -82,8 +115,7 @@ class LeWMTests(unittest.TestCase):
         self.assertEqual(len(LeWMAgent(model.cpu())(frames[:2, 0])), 2)
 
     def test_thirtieth_action_changes_plan_score(self):
-        agent = LeWMAgent(self.model)
-        self.assertEqual(agent.horizon, 30)
+        agent = LeWMAgent(self.model, horizon=30)
         agent.states = torch.zeros(2, 1, DIM)
         agent.actions = torch.empty(2, 0, dtype=torch.long)
         with torch.inference_mode():

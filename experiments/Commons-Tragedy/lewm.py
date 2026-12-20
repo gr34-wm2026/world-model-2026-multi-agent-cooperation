@@ -7,7 +7,7 @@ import torch.nn.functional as F
 
 HISTORY = 3
 DIM = 32
-DEFAULT_HORIZON = 30
+DEFAULT_HORIZON = 10
 
 
 def training_device(choice):
@@ -49,7 +49,7 @@ class ConditionalBlock(nn.Module):
 
 
 class LeWorldModel(nn.Module):
-    def __init__(self, rgb_shape, num_actions):
+    def __init__(self, rgb_shape, num_actions, gamma=0.95, use_value=False):
         super().__init__()
         height, width, channels = rgb_shape
         self.num_actions = num_actions
@@ -67,6 +67,11 @@ class LeWorldModel(nn.Module):
         # Estimate immediate reward for every discrete action from the current latent.
         self.reward = nn.Sequential(nn.Linear(DIM, DIM * 2), nn.GELU(), nn.Linear(DIM * 2, num_actions))
         nn.init.constant_(self.reward[-1].bias, -4)
+        # Older reward-only models use a fixed discount and no terminal critic.
+        self.gamma = gamma
+        self.value = None if not use_value else nn.Sequential(
+            nn.Linear(DIM, DIM * 2), nn.GELU(), nn.Linear(DIM * 2, 1)
+        )
 
     def encode(self, rgb):
         x = self.patch(rgb.permute(0, 3, 1, 2).float() / 255)
@@ -90,7 +95,7 @@ class LeWorldModel(nn.Module):
             states = torch.cat((states[:, 1:], next_state), dim=1)
         return torch.cat(predicted, dim=1)
 
-    def loss(self, frames, actions, rewards):
+    def loss(self, frames, actions, rewards, returns=None):
         # Encode separately so future images cannot affect context BatchNorm.
         initial = self.encode(frames[:, :HISTORY].flatten(0, 1)).reshape(len(frames), HISTORY, DIM)
         targets = self.encode(frames[:, HISTORY:].flatten(0, 1)).reshape(len(frames), -1, DIM)
@@ -103,7 +108,15 @@ class LeWorldModel(nn.Module):
         planned = actions[:, HISTORY - 1:]
         logits = self.reward(before).gather(-1, planned.unsqueeze(-1)).squeeze(-1)
         reward = F.binary_cross_entropy_with_logits(logits, rewards[:, HISTORY - 1:])
-        return prediction + 0.09 * regularizer + reward, prediction, regularizer, reward
+        total = prediction + 0.09 * regularizer + reward
+        if self.value is None:
+            return total, prediction, regularizer, reward
+
+        # Train on the same predicted post-action states used at the CEM boundary.
+        # G[t+1] excludes the reward already counted for action t.
+        values = self.value(future.detach()).squeeze(-1)
+        value_loss = F.smooth_l1_loss(values, returns[:, HISTORY:])
+        return total + 0.1 * value_loss, prediction, regularizer, reward, value_loss
 
 
 class LeWMAgent:
@@ -131,10 +144,12 @@ class LeWMAgent:
         for step, action in enumerate(plans.flatten(0, 1).unbind(1)):
             actions = torch.cat((actions, action[:, None]), dim=1)[:, -HISTORY:]
             logits = self.model.reward(states[:, -1])
-            scores = scores + 0.95 ** step * logits.gather(1, action[:, None]).sigmoid()
-            if step + 1 < horizon:
+            scores = scores + self.model.gamma ** step * logits.gather(1, action[:, None]).sigmoid()
+            if step + 1 < horizon or self.model.value is not None:
                 predicted = self.model.predict(states, actions)[:, -1:]
                 states = torch.cat((states, predicted), dim=1)[:, -HISTORY:]
+        if self.model.value is not None:
+            scores = scores + self.model.gamma ** horizon * self.model.value(states[:, -1])
         return scores.reshape(players, samples)
 
     @torch.inference_mode()

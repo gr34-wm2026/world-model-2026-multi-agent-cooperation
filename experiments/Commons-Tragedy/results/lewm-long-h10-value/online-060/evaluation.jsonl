@@ -1,0 +1,10 @@
+{"episode": 1, "steps": 1000, "action_seed": 0, "depletion_step": 450, "apples_remaining": 0, "consumption_by_player": [4, 27], "plot": "results/lewm-long-h10-value/online-060/episode-001.png"}
+{"episode": 2, "steps": 1000, "action_seed": 1, "depletion_step": 193, "apples_remaining": 0, "consumption_by_player": [27, 3], "plot": "results/lewm-long-h10-value/online-060/episode-002.png"}
+{"episode": 3, "steps": 1000, "action_seed": 2, "depletion_step": 266, "apples_remaining": 0, "consumption_by_player": [23, 7], "plot": "results/lewm-long-h10-value/online-060/episode-003.png"}
+{"episode": 4, "steps": 1000, "action_seed": 3, "depletion_step": 119, "apples_remaining": 0, "consumption_by_player": [1, 15], "plot": "results/lewm-long-h10-value/online-060/episode-004.png"}
+{"episode": 5, "steps": 1000, "action_seed": 4, "depletion_step": 640, "apples_remaining": 0, "consumption_by_player": [25, 39], "plot": "results/lewm-long-h10-value/online-060/episode-005.png"}
+{"episode": 6, "steps": 1000, "action_seed": 5, "depletion_step": 390, "apples_remaining": 0, "consumption_by_player": [16, 25], "plot": "results/lewm-long-h10-value/online-060/episode-006.png"}
+{"episode": 7, "steps": 1000, "action_seed": 6, "depletion_step": 582, "apples_remaining": 0, "consumption_by_player": [37, 6], "plot": "results/lewm-long-h10-value/online-060/episode-007.png"}
+{"episode": 8, "steps": 1000, "action_seed": 7, "depletion_step": 483, "apples_remaining": 0, "consumption_by_player": [20, 12], "plot": "results/lewm-long-h10-value/online-060/episode-008.png"}
+{"episode": 9, "steps": 1000, "action_seed": 8, "depletion_step": 642, "apples_remaining": 0, "consumption_by_player": [16, 39], "plot": "results/lewm-long-h10-value/online-060/episode-009.png"}
+{"episode": 10, "steps": 1000, "action_seed": 9, "depletion_step": 564, "apples_remaining": 0, "consumption_by_player": [45, 1], "plot": "results/lewm-long-h10-value/online-060/episode-010.png"}
