@@ -145,7 +145,10 @@ function DensityRegrow:start()
 end
 
 function DensityRegrow:postStart()
-  self:_beginLive()
+  -- Initially empty plots must not count as live neighbors.
+  if self.gameObject:getState() == self._config.liveState then
+    self:_beginLive()
+  end
   self._started = true
 end
 
