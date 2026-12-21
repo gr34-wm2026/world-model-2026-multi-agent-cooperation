@@ -10,3 +10,7 @@ __pycache__/
 !/results/**/*.csv
 /results/**/checkpoint*/
 /results/**/replays/
+
+# Payoff comparison figure linked from the README.
+!/results/regrowth/gaps.png
+!/results/recovery-grid/recovery.png

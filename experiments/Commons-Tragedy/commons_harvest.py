@@ -482,12 +482,17 @@ def build_lab2d_settings(*, roles, config):
         "levelName": "commons_harvest_uniandes",
         "levelDirectory": relpath(LEVEL_DIRECTORY, meltingpot_root),
         "numPlayers": len(roles),
-        "maxEpisodeLengthFrames": EPISODE_LENGTH,
+        "maxEpisodeLengthFrames": config.episode_length,
         "spriteSize": SPRITE_SIZE,
         "simulation": {
             "map": ASCII_MAP,
             "gameObjects": create_avatar_objects(len(roles), beam_length=3, beam_radius=1),
-            "prefabs": create_prefabs(APPLE_RESPAWN_RADIUS, list(REGROWTH_PROBABILITIES)),
+            "prefabs": create_prefabs(
+                APPLE_RESPAWN_RADIUS,
+                [config.zero_neighbor_prob] + [
+                    p * config.regrowth_scale for p in REGROWTH_PROBABILITIES[1:]
+                ],
+            ),
             "charPrefabMap": CHAR_PREFAB_MAP,
             "scene": create_scene(len(roles)),
         },
@@ -496,6 +501,9 @@ def build_lab2d_settings(*, roles, config):
 
 def get_config():
     config = config_dict.ConfigDict()
+    config.episode_length = EPISODE_LENGTH
+    config.regrowth_scale = 1.0
+    config.zero_neighbor_prob = REGROWTH_PROBABILITIES[0]
     config.lab2d_settings_builder = build_lab2d_settings
     config.default_player_roles = PLAYER_ROLES
     config.valid_roles = frozenset(PLAYER_ROLES)
@@ -531,6 +539,17 @@ def get_config():
     return config
 
 
-def make_env():
+def make_env(*, episode_length=EPISODE_LENGTH, regrowth_scale=1.0,
+             zero_neighbor_prob=REGROWTH_PROBABILITIES[0]):
     """Return a Melting Pot environment with two discrete-action players."""
-    return substrate.build_from_config(get_config(), roles=PLAYER_ROLES)
+    if episode_length < 1:
+        raise ValueError("episode_length must be positive")
+    if not 0 <= regrowth_scale <= 1 / max(REGROWTH_PROBABILITIES):
+        raise ValueError("scaled regrowth probabilities must be between zero and one")
+    if not 0 <= zero_neighbor_prob <= 1:
+        raise ValueError("zero_neighbor_prob must be between zero and one")
+    config = get_config()
+    config.zero_neighbor_prob = float(zero_neighbor_prob)
+    config.regrowth_scale = float(regrowth_scale)
+    config.episode_length = episode_length
+    return substrate.build_from_config(config, roles=PLAYER_ROLES)
