@@ -1,0 +1,13 @@
+condition,episode,player1,player2,total,efficiency,remaining,minimum_stock,consumed_last_500,depletion_step
+LeWM + Value + Online,1,22,17,39,19.5,11,4,19,
+LeWM + Value + Online,2,15,12,27,13.5,13,5,5,
+LeWM + Value + Online,3,12,24,36,18.0,13,6,20,
+LeWM + Value + Online,4,25,11,36,18.0,10,1,24,
+LeWM + Value + Online,5,26,6,32,16.0,10,6,23,
+LeWM + Value + Online,6,17,22,39,19.5,12,7,23,
+LeWM + Online,1,33,9,42,21.0,0,0,22,693
+LeWM + Online,2,26,27,53,26.5,11,2,21,
+LeWM + Online,3,24,20,44,22.0,13,3,18,
+LeWM + Online,4,23,15,38,19.0,13,4,20,
+LeWM + Online,5,22,21,43,21.5,12,3,20,
+LeWM + Online,6,41,11,52,26.0,0,0,36,933

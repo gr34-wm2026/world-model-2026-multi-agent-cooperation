@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+/replays/
+
+# Track experiment data while excluding binary outputs and checkpoint metadata.
+/results/**
+!/results/**/
+!/results/**/*.json
+!/results/**/*.jsonl
+!/results/**/*.csv
+/results/**/checkpoint*/
+/results/**/replays/
+
+# Payoff comparison figure linked from the README.
+!/results/regrowth/gaps.png
+!/results/recovery-grid/recovery.png

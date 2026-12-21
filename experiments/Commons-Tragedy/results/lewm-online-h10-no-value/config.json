@@ -1,0 +1,15 @@
+{
+  "collect_episodes": 10,
+  "updates": 1000,
+  "online_episodes": 5,
+  "updates_per_episode": 200,
+  "gamma": 0.99,
+  "value": false,
+  "horizon": 10,
+  "device": "auto",
+  "batch_size": 32,
+  "eval_episodes": 6,
+  "seed": 0,
+  "output_dir": "results/lewm-online-h10-no-value",
+  "save_replays": false
+}

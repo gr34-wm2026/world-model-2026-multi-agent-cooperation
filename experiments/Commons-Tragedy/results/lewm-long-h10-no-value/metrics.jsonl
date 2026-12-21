@@ -1,0 +1,233 @@
+{"train_device": "mps", "planning_device": "cpu", "horizon": 10}
+{"collected_episodes": 10}
+{"env_steps": 10000, "apples": 343}
+{"update": 1, "loss": 1.243781566619873, "prediction": 0.1883206069469452, "sigreg": 9.729317665100098, "reward_loss": 0.17982231080532074}
+{"update": 100, "loss": 0.8152986764907837, "prediction": 0.26980066299438477, "sigreg": 5.321568489074707, "reward_loss": 0.06655678153038025}
+{"update": 200, "loss": 0.7447855472564697, "prediction": 0.29436779022216797, "sigreg": 4.423949718475342, "reward_loss": 0.052262283861637115}
+{"update": 300, "loss": 0.7672170400619507, "prediction": 0.2961817681789398, "sigreg": 3.7836384773254395, "reward_loss": 0.13050779700279236}
+{"update": 400, "loss": 0.6026889085769653, "prediction": 0.25597628951072693, "sigreg": 3.6663858890533447, "reward_loss": 0.016737883910536766}
+{"update": 500, "loss": 0.7034512162208557, "prediction": 0.3178158104419708, "sigreg": 3.661297082901001, "reward_loss": 0.056118689477443695}
+{"update": 600, "loss": 0.6920974850654602, "prediction": 0.25282254815101624, "sigreg": 3.580779552459717, "reward_loss": 0.11700472980737686}
+{"update": 700, "loss": 0.6008118391036987, "prediction": 0.23936012387275696, "sigreg": 3.8073577880859375, "reward_loss": 0.018789518624544144}
+{"update": 800, "loss": 0.4315853714942932, "prediction": 0.13380172848701477, "sigreg": 2.5967729091644287, "reward_loss": 0.06407405436038971}
+{"update": 900, "loss": 0.43536508083343506, "prediction": 0.14187677204608917, "sigreg": 2.710897922515869, "reward_loss": 0.049507491290569305}
+{"update": 1000, "loss": 0.4408731460571289, "prediction": 0.10722402483224869, "sigreg": 3.2599432468414307, "reward_loss": 0.040254224091768265}
+{"online_episode": 1, "env_steps": 11000, "consumption_by_player": [19.0, 30.0]}
+{"update": 1100, "loss": 0.3750576078891754, "prediction": 0.08418400585651398, "sigreg": 2.826049566268921, "reward_loss": 0.036529142409563065}
+{"update": 1200, "loss": 0.4545183479785919, "prediction": 0.1418885886669159, "sigreg": 2.8042173385620117, "reward_loss": 0.060250185430049896}
+{"online_episode": 2, "env_steps": 12000, "consumption_by_player": [16.0, 17.0]}
+{"update": 1300, "loss": 0.4743586778640747, "prediction": 0.1101001501083374, "sigreg": 3.138579845428467, "reward_loss": 0.08178633451461792}
+{"update": 1400, "loss": 0.3584776222705841, "prediction": 0.0689316838979721, "sigreg": 2.754879951477051, "reward_loss": 0.041606757789850235}
+{"online_episode": 3, "env_steps": 13000, "consumption_by_player": [8.0, 33.0]}
+{"update": 1500, "loss": 0.4024583399295807, "prediction": 0.07776568830013275, "sigreg": 2.9559667110443115, "reward_loss": 0.058655641973018646}
+{"update": 1600, "loss": 0.44223934412002563, "prediction": 0.10964920371770859, "sigreg": 2.344743490219116, "reward_loss": 0.12156321853399277}
+{"online_episode": 4, "env_steps": 14000, "consumption_by_player": [5.0, 13.0]}
+{"update": 1700, "loss": 0.4406164586544037, "prediction": 0.0829964429140091, "sigreg": 3.3513057231903076, "reward_loss": 0.05600247532129288}
+{"update": 1800, "loss": 0.3637544810771942, "prediction": 0.06602685153484344, "sigreg": 2.6323652267456055, "reward_loss": 0.06081476807594299}
+{"online_episode": 5, "env_steps": 15000, "consumption_by_player": [5.0, 33.0]}
+{"update": 1900, "loss": 0.4087550640106201, "prediction": 0.10059164464473724, "sigreg": 2.779860258102417, "reward_loss": 0.05797601863741875}
+{"update": 2000, "loss": 0.36833056807518005, "prediction": 0.0747465118765831, "sigreg": 2.7396974563598633, "reward_loss": 0.04701129347085953}
+{"online_episode": 6, "env_steps": 16000, "consumption_by_player": [6.0, 27.0]}
+{"update": 2100, "loss": 0.5141037106513977, "prediction": 0.13291506469249725, "sigreg": 3.4030251502990723, "reward_loss": 0.07491636276245117}
+{"update": 2200, "loss": 0.4156642258167267, "prediction": 0.143364816904068, "sigreg": 2.5922303199768066, "reward_loss": 0.03899865224957466}
+{"online_episode": 7, "env_steps": 17000, "consumption_by_player": [4.0, 5.0]}
+{"update": 2300, "loss": 0.35221800208091736, "prediction": 0.07181928306818008, "sigreg": 2.61688232421875, "reward_loss": 0.04487927630543709}
+{"update": 2400, "loss": 0.4278283715248108, "prediction": 0.073575459420681, "sigreg": 3.080974817276001, "reward_loss": 0.07696514576673508}
+{"online_episode": 8, "env_steps": 18000, "consumption_by_player": [16.0, 37.0]}
+{"update": 2500, "loss": 0.4274860918521881, "prediction": 0.07408423721790314, "sigreg": 3.424840211868286, "reward_loss": 0.04516623169183731}
+{"update": 2600, "loss": 0.3213067650794983, "prediction": 0.07279189676046371, "sigreg": 2.5199122428894043, "reward_loss": 0.02172277867794037}
+{"online_episode": 9, "env_steps": 19000, "consumption_by_player": [10.0, 1.0]}
+{"update": 2700, "loss": 0.3648260533809662, "prediction": 0.06094289571046829, "sigreg": 2.7874057292938232, "reward_loss": 0.05301664397120476}
+{"update": 2800, "loss": 0.324320912361145, "prediction": 0.07142835855484009, "sigreg": 2.530684471130371, "reward_loss": 0.02513091266155243}
+{"online_episode": 10, "env_steps": 20000, "consumption_by_player": [13.0, 11.0]}
+{"update": 2900, "loss": 0.4313206076622009, "prediction": 0.16879740357398987, "sigreg": 2.7823824882507324, "reward_loss": 0.012108758091926575}
+{"update": 3000, "loss": 0.3735252916812897, "prediction": 0.09918605536222458, "sigreg": 2.955268383026123, "reward_loss": 0.008365074172616005}
+{"online_episode": 11, "env_steps": 21000, "consumption_by_player": [20.0, 9.0]}
+{"update": 3100, "loss": 0.3241688311100006, "prediction": 0.07815897464752197, "sigreg": 2.5333971977233887, "reward_loss": 0.01800408959388733}
+{"update": 3200, "loss": 0.4114750921726227, "prediction": 0.12136437743902206, "sigreg": 3.0629496574401855, "reward_loss": 0.014445215463638306}
+{"online_episode": 12, "env_steps": 22000, "consumption_by_player": [18.0, 20.0]}
+{"update": 3300, "loss": 0.3861044645309448, "prediction": 0.11225362867116928, "sigreg": 2.743333339691162, "reward_loss": 0.026950841769576073}
+{"update": 3400, "loss": 0.337858110666275, "prediction": 0.08593636751174927, "sigreg": 2.6129469871520996, "reward_loss": 0.016756504774093628}
+{"online_episode": 13, "env_steps": 23000, "consumption_by_player": [12.0, 15.0]}
+{"update": 3500, "loss": 0.37061500549316406, "prediction": 0.10788683593273163, "sigreg": 2.470150947570801, "reward_loss": 0.040414560586214066}
+{"update": 3600, "loss": 0.4637528657913208, "prediction": 0.14439836144447327, "sigreg": 2.5266776084899902, "reward_loss": 0.09195353090763092}
+{"online_episode": 14, "env_steps": 24000, "consumption_by_player": [24.0, 16.0]}
+{"update": 3700, "loss": 0.38679930567741394, "prediction": 0.08579877763986588, "sigreg": 2.8067197799682617, "reward_loss": 0.048395752906799316}
+{"update": 3800, "loss": 0.324727863073349, "prediction": 0.07784273475408554, "sigreg": 2.4410154819488525, "reward_loss": 0.027193721383810043}
+{"online_episode": 15, "env_steps": 25000, "consumption_by_player": [19.0, 20.0]}
+{"update": 3900, "loss": 0.4640517234802246, "prediction": 0.1678834855556488, "sigreg": 2.5448596477508545, "reward_loss": 0.06713087856769562}
+{"update": 4000, "loss": 0.4029753804206848, "prediction": 0.08904740959405899, "sigreg": 2.641329765319824, "reward_loss": 0.07620827853679657}
+{"online_episode": 16, "env_steps": 26000, "consumption_by_player": [57.0, 3.0]}
+{"update": 4100, "loss": 0.431267112493515, "prediction": 0.11140129715204239, "sigreg": 3.172095775604248, "reward_loss": 0.03437718376517296}
+{"update": 4200, "loss": 0.32266417145729065, "prediction": 0.06627114117145538, "sigreg": 2.532270908355713, "reward_loss": 0.028488630428910255}
+{"online_episode": 17, "env_steps": 27000, "consumption_by_player": [35.0, 23.0]}
+{"update": 4300, "loss": 0.3932572603225708, "prediction": 0.0906040295958519, "sigreg": 2.585078001022339, "reward_loss": 0.0699961930513382}
+{"update": 4400, "loss": 0.36380165815353394, "prediction": 0.08262337744235992, "sigreg": 2.619398355484009, "reward_loss": 0.045432403683662415}
+{"online_episode": 18, "env_steps": 28000, "consumption_by_player": [21.0, 30.0]}
+{"update": 4500, "loss": 0.38342878222465515, "prediction": 0.0820913016796112, "sigreg": 2.6721088886260986, "reward_loss": 0.06084766238927841}
+{"update": 4600, "loss": 0.4195479452610016, "prediction": 0.10261883586645126, "sigreg": 2.839444398880005, "reward_loss": 0.06137910485267639}
+{"online_episode": 19, "env_steps": 29000, "consumption_by_player": [35.0, 30.0]}
+{"update": 4700, "loss": 0.4057210683822632, "prediction": 0.1264629364013672, "sigreg": 2.707639217376709, "reward_loss": 0.035570595413446426}
+{"update": 4800, "loss": 0.38160476088523865, "prediction": 0.10841608047485352, "sigreg": 2.3808321952819824, "reward_loss": 0.05891377851366997}
+{"online_episode": 20, "env_steps": 30000, "consumption_by_player": [4.0, 20.0]}
+{"update": 4900, "loss": 0.4064813256263733, "prediction": 0.08711206912994385, "sigreg": 2.809644937515259, "reward_loss": 0.06650121510028839}
+{"update": 5000, "loss": 0.3808101415634155, "prediction": 0.08782677352428436, "sigreg": 2.7490739822387695, "reward_loss": 0.04556666687130928}
+{"online_episode": 21, "env_steps": 31000, "consumption_by_player": [33.0, 44.0]}
+{"update": 5100, "loss": 0.36696138978004456, "prediction": 0.11023811995983124, "sigreg": 2.398068428039551, "reward_loss": 0.040897101163864136}
+{"update": 5200, "loss": 0.452730655670166, "prediction": 0.12213540077209473, "sigreg": 2.716334104537964, "reward_loss": 0.0861251950263977}
+{"online_episode": 22, "env_steps": 32000, "consumption_by_player": [6.0, 12.0]}
+{"update": 5300, "loss": 0.40452131628990173, "prediction": 0.1339382827281952, "sigreg": 2.505707263946533, "reward_loss": 0.04506935924291611}
+{"update": 5400, "loss": 0.4645691215991974, "prediction": 0.11679601669311523, "sigreg": 2.7687795162200928, "reward_loss": 0.09858296066522598}
+{"online_episode": 23, "env_steps": 33000, "consumption_by_player": [2.0, 15.0]}
+{"update": 5500, "loss": 0.4449586570262909, "prediction": 0.11946549266576767, "sigreg": 2.511221408843994, "reward_loss": 0.09948322921991348}
+{"update": 5600, "loss": 0.33943644165992737, "prediction": 0.0769868716597557, "sigreg": 2.3114335536956787, "reward_loss": 0.05442054197192192}
+{"online_episode": 24, "env_steps": 34000, "consumption_by_player": [11.0, 28.0]}
+{"update": 5700, "loss": 0.4472969174385071, "prediction": 0.1381344497203827, "sigreg": 2.6928205490112305, "reward_loss": 0.06680862605571747}
+{"update": 5800, "loss": 0.4194485545158386, "prediction": 0.12496097385883331, "sigreg": 2.042793035507202, "reward_loss": 0.11063618957996368}
+{"online_episode": 25, "env_steps": 35000, "consumption_by_player": [8.0, 7.0]}
+{"update": 5900, "loss": 0.3769886791706085, "prediction": 0.0931844487786293, "sigreg": 2.4734320640563965, "reward_loss": 0.06119534373283386}
+{"update": 6000, "loss": 0.4273936152458191, "prediction": 0.09393907338380814, "sigreg": 3.162564754486084, "reward_loss": 0.04882371425628662}
+{"online_episode": 26, "env_steps": 36000, "consumption_by_player": [5.0, 11.0]}
+{"update": 6100, "loss": 0.3504796326160431, "prediction": 0.10007385164499283, "sigreg": 2.6310007572174072, "reward_loss": 0.013615709729492664}
+{"update": 6200, "loss": 0.33570149540901184, "prediction": 0.09208840876817703, "sigreg": 2.1167662143707275, "reward_loss": 0.05310414358973503}
+{"online_episode": 27, "env_steps": 37000, "consumption_by_player": [8.0, 7.0]}
+{"update": 6300, "loss": 0.35044044256210327, "prediction": 0.06912094354629517, "sigreg": 3.0152342319488525, "reward_loss": 0.009948390536010265}
+{"update": 6400, "loss": 0.3381897807121277, "prediction": 0.07568488270044327, "sigreg": 2.297156810760498, "reward_loss": 0.05576077103614807}
+{"online_episode": 28, "env_steps": 38000, "consumption_by_player": [34.0, 20.0]}
+{"update": 6500, "loss": 0.33037108182907104, "prediction": 0.11427364498376846, "sigreg": 2.227142572402954, "reward_loss": 0.015654589980840683}
+{"update": 6600, "loss": 0.34250152111053467, "prediction": 0.10406124591827393, "sigreg": 2.4532251358032227, "reward_loss": 0.017650019377470016}
+{"online_episode": 29, "env_steps": 39000, "consumption_by_player": [11.0, 11.0]}
+{"update": 6700, "loss": 0.3669675886631012, "prediction": 0.09332557767629623, "sigreg": 2.6243672370910645, "reward_loss": 0.0374489352107048}
+{"update": 6800, "loss": 0.4024975299835205, "prediction": 0.11887222528457642, "sigreg": 2.5557541847229004, "reward_loss": 0.05360739305615425}
+{"online_episode": 30, "env_steps": 40000, "consumption_by_player": [14.0, 14.0]}
+{"update": 6900, "loss": 0.39215320348739624, "prediction": 0.12395224720239639, "sigreg": 2.6583151817321777, "reward_loss": 0.02895258367061615}
+{"update": 7000, "loss": 0.3731642961502075, "prediction": 0.08946649730205536, "sigreg": 2.3976666927337646, "reward_loss": 0.06790779531002045}
+{"online_episode": 31, "env_steps": 41000, "consumption_by_player": [13.0, 3.0]}
+{"update": 7100, "loss": 0.4787063002586365, "prediction": 0.12505342066287994, "sigreg": 2.784592628479004, "reward_loss": 0.10303956270217896}
+{"update": 7200, "loss": 0.36880508065223694, "prediction": 0.0912647694349289, "sigreg": 2.633053779602051, "reward_loss": 0.04056546837091446}
+{"online_episode": 32, "env_steps": 42000, "consumption_by_player": [44.0, 20.0]}
+{"update": 7300, "loss": 0.3254764676094055, "prediction": 0.08643463999032974, "sigreg": 2.5062780380249023, "reward_loss": 0.013476798310875893}
+{"update": 7400, "loss": 0.3835809826850891, "prediction": 0.11259573698043823, "sigreg": 2.449626922607422, "reward_loss": 0.05051879957318306}
+{"online_episode": 33, "env_steps": 43000, "consumption_by_player": [19.0, 17.0]}
+{"update": 7500, "loss": 0.5629978775978088, "prediction": 0.14901454746723175, "sigreg": 2.971416711807251, "reward_loss": 0.1465558260679245}
+{"update": 7600, "loss": 0.3900730311870575, "prediction": 0.14380699396133423, "sigreg": 2.4019486904144287, "reward_loss": 0.030090663582086563}
+{"online_episode": 34, "env_steps": 44000, "consumption_by_player": [4.0, 14.0]}
+{"update": 7700, "loss": 0.37683260440826416, "prediction": 0.1376447230577469, "sigreg": 2.3647615909576416, "reward_loss": 0.026359330862760544}
+{"update": 7800, "loss": 0.41471460461616516, "prediction": 0.08764083683490753, "sigreg": 2.9442667961120605, "reward_loss": 0.06208977848291397}
+{"online_episode": 35, "env_steps": 45000, "consumption_by_player": [17.0, 15.0]}
+{"update": 7900, "loss": 0.2986752688884735, "prediction": 0.07507623732089996, "sigreg": 2.4224743843078613, "reward_loss": 0.005576332099735737}
+{"update": 8000, "loss": 0.42375561594963074, "prediction": 0.17440101504325867, "sigreg": 2.58854079246521, "reward_loss": 0.016385912895202637}
+{"online_episode": 36, "env_steps": 46000, "consumption_by_player": [10.0, 13.0]}
+{"update": 8100, "loss": 0.4204820990562439, "prediction": 0.11841444671154022, "sigreg": 2.747667074203491, "reward_loss": 0.05477762222290039}
+{"update": 8200, "loss": 0.5102713704109192, "prediction": 0.1903388947248459, "sigreg": 2.976243257522583, "reward_loss": 0.052070558071136475}
+{"online_episode": 37, "env_steps": 47000, "consumption_by_player": [20.0, 20.0]}
+{"update": 8300, "loss": 0.4247945547103882, "prediction": 0.11637717485427856, "sigreg": 2.486990213394165, "reward_loss": 0.08458821475505829}
+{"update": 8400, "loss": 0.4246174991130829, "prediction": 0.13250990211963654, "sigreg": 2.381099224090576, "reward_loss": 0.07780865579843521}
+{"online_episode": 38, "env_steps": 48000, "consumption_by_player": [3.0, 15.0]}
+{"update": 8500, "loss": 0.42859259247779846, "prediction": 0.12775187194347382, "sigreg": 2.7179384231567383, "reward_loss": 0.05622626096010208}
+{"update": 8600, "loss": 0.3789078891277313, "prediction": 0.12546062469482422, "sigreg": 2.6214535236358643, "reward_loss": 0.017516430467367172}
+{"online_episode": 39, "env_steps": 49000, "consumption_by_player": [10.0, 11.0]}
+{"update": 8700, "loss": 0.36037495732307434, "prediction": 0.08953807502985, "sigreg": 2.958179235458374, "reward_loss": 0.004600738175213337}
+{"update": 8800, "loss": 0.2830694615840912, "prediction": 0.072262704372406, "sigreg": 1.9003034830093384, "reward_loss": 0.039779435843229294}
+{"online_episode": 40, "env_steps": 50000, "consumption_by_player": [5.0, 17.0]}
+{"update": 8900, "loss": 0.4670417010784149, "prediction": 0.15406349301338196, "sigreg": 2.951838970184326, "reward_loss": 0.04731268435716629}
+{"update": 9000, "loss": 0.41042599081993103, "prediction": 0.15237942337989807, "sigreg": 2.3741822242736816, "reward_loss": 0.0443701446056366}
+{"online_episode": 41, "env_steps": 51000, "consumption_by_player": [7.0, 9.0]}
+{"update": 9100, "loss": 0.47886690497398376, "prediction": 0.1474684774875641, "sigreg": 3.475008964538574, "reward_loss": 0.018647607415914536}
+{"update": 9200, "loss": 0.3720262944698334, "prediction": 0.1068098321557045, "sigreg": 2.6791207790374756, "reward_loss": 0.02409558929502964}
+{"online_episode": 42, "env_steps": 52000, "consumption_by_player": [14.0, 10.0]}
+{"update": 9300, "loss": 0.3453853130340576, "prediction": 0.08835217356681824, "sigreg": 2.181191921234131, "reward_loss": 0.06072587892413139}
+{"update": 9400, "loss": 0.438454806804657, "prediction": 0.1280464380979538, "sigreg": 3.076993465423584, "reward_loss": 0.0334789864718914}
+{"online_episode": 43, "env_steps": 53000, "consumption_by_player": [8.0, 12.0]}
+{"update": 9500, "loss": 0.41183367371559143, "prediction": 0.14777109026908875, "sigreg": 2.703150749206543, "reward_loss": 0.02077900432050228}
+{"update": 9600, "loss": 0.4923792779445648, "prediction": 0.17547526955604553, "sigreg": 2.749539852142334, "reward_loss": 0.06944539397954941}
+{"online_episode": 44, "env_steps": 54000, "consumption_by_player": [7.0, 10.0]}
+{"update": 9700, "loss": 0.3718658983707428, "prediction": 0.14433947205543518, "sigreg": 2.2737724781036377, "reward_loss": 0.02288690209388733}
+{"update": 9800, "loss": 0.394072949886322, "prediction": 0.14983198046684265, "sigreg": 2.4602766036987305, "reward_loss": 0.022816073149442673}
+{"online_episode": 45, "env_steps": 55000, "consumption_by_player": [1.0, 16.0]}
+{"update": 9900, "loss": 0.3646261692047119, "prediction": 0.1280907690525055, "sigreg": 2.4179563522338867, "reward_loss": 0.01891932263970375}
+{"update": 10000, "loss": 0.3952072858810425, "prediction": 0.08970316499471664, "sigreg": 2.7061095237731934, "reward_loss": 0.061954252421855927}
+{"online_episode": 46, "env_steps": 56000, "consumption_by_player": [18.0, 2.0]}
+{"update": 10100, "loss": 0.3500804603099823, "prediction": 0.08986975252628326, "sigreg": 2.341038703918457, "reward_loss": 0.04951722174882889}
+{"update": 10200, "loss": 0.3418791890144348, "prediction": 0.12593470513820648, "sigreg": 2.3828554153442383, "reward_loss": 0.001487496541813016}
+{"online_episode": 47, "env_steps": 57000, "consumption_by_player": [9.0, 6.0]}
+{"update": 10300, "loss": 0.4986000657081604, "prediction": 0.1623786836862564, "sigreg": 2.8390920162200928, "reward_loss": 0.08070306479930878}
+{"update": 10400, "loss": 0.484009325504303, "prediction": 0.20681948959827423, "sigreg": 2.7184271812438965, "reward_loss": 0.03253139182925224}
+{"online_episode": 48, "env_steps": 58000, "consumption_by_player": [12.0, 7.0]}
+{"update": 10500, "loss": 0.3672633171081543, "prediction": 0.12340301275253296, "sigreg": 2.521014928817749, "reward_loss": 0.01696896180510521}
+{"update": 10600, "loss": 0.4307484030723572, "prediction": 0.15767264366149902, "sigreg": 3.0137698650360107, "reward_loss": 0.0018364458810538054}
+{"online_episode": 49, "env_steps": 59000, "consumption_by_player": [7.0, 8.0]}
+{"update": 10700, "loss": 0.35942962765693665, "prediction": 0.13308081030845642, "sigreg": 2.3148787021636963, "reward_loss": 0.01800970919430256}
+{"update": 10800, "loss": 0.41919073462486267, "prediction": 0.1383933126926422, "sigreg": 2.761937379837036, "reward_loss": 0.03222304582595825}
+{"online_episode": 50, "env_steps": 60000, "consumption_by_player": [13.0, 4.0]}
+{"update": 10900, "loss": 0.44089561700820923, "prediction": 0.1734621822834015, "sigreg": 2.5955023765563965, "reward_loss": 0.03383819758892059}
+{"update": 11000, "loss": 0.3533264994621277, "prediction": 0.08959463983774185, "sigreg": 2.792302370071411, "reward_loss": 0.01242465153336525}
+{"online_episode": 51, "env_steps": 61000, "consumption_by_player": [6.0, 8.0]}
+{"update": 11100, "loss": 0.3997720777988434, "prediction": 0.16922132670879364, "sigreg": 2.382986307144165, "reward_loss": 0.01608196645975113}
+{"update": 11200, "loss": 0.4180806279182434, "prediction": 0.1453925222158432, "sigreg": 2.301460027694702, "reward_loss": 0.06555669009685516}
+{"online_episode": 52, "env_steps": 62000, "consumption_by_player": [19.0, 3.0]}
+{"update": 11300, "loss": 0.33205047249794006, "prediction": 0.0831829160451889, "sigreg": 2.4839601516723633, "reward_loss": 0.025311147794127464}
+{"update": 11400, "loss": 0.39622554183006287, "prediction": 0.1423458606004715, "sigreg": 2.708512306213379, "reward_loss": 0.010113561525940895}
+{"online_episode": 53, "env_steps": 63000, "consumption_by_player": [16.0, 18.0]}
+{"update": 11500, "loss": 0.5199931263923645, "prediction": 0.18359823524951935, "sigreg": 3.137850284576416, "reward_loss": 0.05398834869265556}
+{"update": 11600, "loss": 0.3596070408821106, "prediction": 0.1264858990907669, "sigreg": 2.3416588306427, "reward_loss": 0.022371817380189896}
+{"online_episode": 54, "env_steps": 64000, "consumption_by_player": [13.0, 2.0]}
+{"update": 11700, "loss": 0.36395949125289917, "prediction": 0.12991993129253387, "sigreg": 2.2733848094940186, "reward_loss": 0.029434923082590103}
+{"update": 11800, "loss": 0.32330790162086487, "prediction": 0.0968761220574379, "sigreg": 2.3713862895965576, "reward_loss": 0.01300700195133686}
+{"online_episode": 55, "env_steps": 65000, "consumption_by_player": [26.0, 19.0]}
+{"update": 11900, "loss": 0.5166183114051819, "prediction": 0.22488264739513397, "sigreg": 2.7132365703582764, "reward_loss": 0.04754435271024704}
+{"update": 12000, "loss": 0.3373669981956482, "prediction": 0.13198255002498627, "sigreg": 2.1501576900482178, "reward_loss": 0.011870262213051319}
+{"online_episode": 56, "env_steps": 66000, "consumption_by_player": [20.0, 13.0]}
+{"update": 12100, "loss": 0.3693481981754303, "prediction": 0.09823866188526154, "sigreg": 2.618622064590454, "reward_loss": 0.03543355315923691}
+{"update": 12200, "loss": 0.40545931458473206, "prediction": 0.173760324716568, "sigreg": 2.0375752449035645, "reward_loss": 0.048317212611436844}
+{"online_episode": 57, "env_steps": 67000, "consumption_by_player": [5.0, 11.0]}
+{"update": 12300, "loss": 0.41830316185951233, "prediction": 0.12746509909629822, "sigreg": 2.949350595474243, "reward_loss": 0.02539649046957493}
+{"update": 12400, "loss": 0.40241217613220215, "prediction": 0.16344860196113586, "sigreg": 2.508150577545166, "reward_loss": 0.0132300378754735}
+{"online_episode": 58, "env_steps": 68000, "consumption_by_player": [11.0, 6.0]}
+{"update": 12500, "loss": 0.5426655411720276, "prediction": 0.26154330372810364, "sigreg": 2.6362528800964355, "reward_loss": 0.04385948181152344}
+{"update": 12600, "loss": 0.4186510145664215, "prediction": 0.151797816157341, "sigreg": 2.41017746925354, "reward_loss": 0.049937207251787186}
+{"online_episode": 59, "env_steps": 69000, "consumption_by_player": [6.0, 9.0]}
+{"update": 12700, "loss": 0.37969544529914856, "prediction": 0.150809183716774, "sigreg": 2.0472981929779053, "reward_loss": 0.044629424810409546}
+{"update": 12800, "loss": 0.3471354842185974, "prediction": 0.10679621994495392, "sigreg": 2.59568190574646, "reward_loss": 0.006727859377861023}
+{"online_episode": 60, "env_steps": 70000, "consumption_by_player": [13.0, 10.0]}
+{"update": 12900, "loss": 0.41397741436958313, "prediction": 0.15288963913917542, "sigreg": 2.5114293098449707, "reward_loss": 0.035059113055467606}
+{"update": 13000, "loss": 0.35317593812942505, "prediction": 0.12440437078475952, "sigreg": 2.167522668838501, "reward_loss": 0.03369449824094772}
+{"online_episode": 61, "env_steps": 71000, "consumption_by_player": [12.0, 5.0]}
+{"update": 13100, "loss": 0.3954836130142212, "prediction": 0.18570297956466675, "sigreg": 1.9573973417282104, "reward_loss": 0.033614885061979294}
+{"update": 13200, "loss": 0.35288017988204956, "prediction": 0.13971444964408875, "sigreg": 2.14111328125, "reward_loss": 0.020465537905693054}
+{"online_episode": 62, "env_steps": 72000, "consumption_by_player": [19.0, 15.0]}
+{"update": 13300, "loss": 0.33340203762054443, "prediction": 0.11707687377929688, "sigreg": 2.366079092025757, "reward_loss": 0.0033780336380004883}
+{"update": 13400, "loss": 0.39679497480392456, "prediction": 0.13727733492851257, "sigreg": 2.7240447998046875, "reward_loss": 0.014353593811392784}
+{"online_episode": 63, "env_steps": 73000, "consumption_by_player": [9.0, 7.0]}
+{"update": 13500, "loss": 0.38813450932502747, "prediction": 0.1546577513217926, "sigreg": 2.385345220565796, "reward_loss": 0.01879570074379444}
+{"update": 13600, "loss": 0.4411331117153168, "prediction": 0.17498211562633514, "sigreg": 2.4362339973449707, "reward_loss": 0.04688994213938713}
+{"online_episode": 64, "env_steps": 74000, "consumption_by_player": [9.0, 8.0]}
+{"update": 13700, "loss": 0.4461193382740021, "prediction": 0.13474886119365692, "sigreg": 2.778660774230957, "reward_loss": 0.06129100173711777}
+{"update": 13800, "loss": 0.3695760667324066, "prediction": 0.1658366471529007, "sigreg": 2.1955137252807617, "reward_loss": 0.0061431690119206905}
+{"online_episode": 65, "env_steps": 75000, "consumption_by_player": [18.0, 9.0]}
+{"update": 13900, "loss": 0.4070814251899719, "prediction": 0.14204955101013184, "sigreg": 2.4832844734191895, "reward_loss": 0.041536279022693634}
+{"update": 14000, "loss": 0.39388251304626465, "prediction": 0.19371439516544342, "sigreg": 1.791265606880188, "reward_loss": 0.03895420953631401}
+{"online_episode": 66, "env_steps": 76000, "consumption_by_player": [14.0, 2.0]}
+{"update": 14100, "loss": 0.4607540965080261, "prediction": 0.16140468418598175, "sigreg": 2.2246592044830322, "reward_loss": 0.09913009405136108}
+{"update": 14200, "loss": 0.4337400197982788, "prediction": 0.19318200647830963, "sigreg": 2.370553493499756, "reward_loss": 0.027208220213651657}
+{"online_episode": 67, "env_steps": 77000, "consumption_by_player": [5.0, 9.0]}
+{"update": 14300, "loss": 0.4260834753513336, "prediction": 0.18437829613685608, "sigreg": 2.6609268188476562, "reward_loss": 0.0022217624355107546}
+{"update": 14400, "loss": 0.4066445529460907, "prediction": 0.14855003356933594, "sigreg": 2.4477248191833496, "reward_loss": 0.03779926896095276}
+{"online_episode": 68, "env_steps": 78000, "consumption_by_player": [19.0, 7.0]}
+{"update": 14500, "loss": 0.3209760785102844, "prediction": 0.11943531036376953, "sigreg": 1.8902894258499146, "reward_loss": 0.0314147062599659}
+{"update": 14600, "loss": 0.3082004487514496, "prediction": 0.07731132954359055, "sigreg": 2.4572958946228027, "reward_loss": 0.009732473641633987}
+{"online_episode": 69, "env_steps": 79000, "consumption_by_player": [12.0, 5.0]}
+{"update": 14700, "loss": 0.36337992548942566, "prediction": 0.13450072705745697, "sigreg": 2.2427427768707275, "reward_loss": 0.027032354846596718}
+{"update": 14800, "loss": 0.34461352229118347, "prediction": 0.12273450940847397, "sigreg": 2.4486775398254395, "reward_loss": 0.0014980093110352755}
+{"online_episode": 70, "env_steps": 80000, "consumption_by_player": [6.0, 7.0]}
+{"update": 14900, "loss": 0.3513685464859009, "prediction": 0.11094526946544647, "sigreg": 2.347137212753296, "reward_loss": 0.029180899262428284}
+{"update": 15000, "loss": 0.3783612847328186, "prediction": 0.10461415350437164, "sigreg": 2.5001790523529053, "reward_loss": 0.04873102158308029}
+{"online_episode": 71, "env_steps": 81000, "consumption_by_player": [9.0, 7.0]}
+{"update": 15100, "loss": 0.39333483576774597, "prediction": 0.1704065352678299, "sigreg": 2.0462355613708496, "reward_loss": 0.038767095655202866}
+{"update": 15200, "loss": 0.2972821891307831, "prediction": 0.10559268295764923, "sigreg": 1.9867844581604004, "reward_loss": 0.012878897599875927}
+{"online_episode": 72, "env_steps": 82000, "consumption_by_player": [7.0, 13.0]}
+{"update": 15300, "loss": 0.331004798412323, "prediction": 0.13077548146247864, "sigreg": 2.19518780708313, "reward_loss": 0.002662407699972391}
+{"update": 15400, "loss": 0.35156047344207764, "prediction": 0.12597227096557617, "sigreg": 1.8272948265075684, "reward_loss": 0.06113164499402046}
+{"online_episode": 73, "env_steps": 83000, "consumption_by_player": [6.0, 11.0]}
+{"update": 15500, "loss": 0.44615885615348816, "prediction": 0.19801288843154907, "sigreg": 2.6214823722839355, "reward_loss": 0.012212539091706276}
+{"update": 15600, "loss": 0.3700084984302521, "prediction": 0.14454376697540283, "sigreg": 2.355762481689453, "reward_loss": 0.013446090742945671}
